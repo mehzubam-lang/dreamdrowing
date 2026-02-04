@@ -1,0 +1,152 @@
+/* =========================
+   Google Font
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* =========================
+   Root Variables
+========================= */
+:root {
+    --primary-color: #e63946;
+    --secondary-color: #f1faee;
+    --dark-color: #1d3557;
+    --light-color: #ffffff;
+    --gray-color: #777;
+}
+
+/* =========================
+   Reset / Base
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+/* =========================
+   Header & Navbar
+========================= */
+header {
+    background: var(--light-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+.menu a:hover {
+    color: var(--primary-color);
+}
+
+/* =========================
+   Hero Section
+========================= */
+.hero {
+    background: linear-gradient(
+        rgba(0,0,0,0.4),
+        rgba(0,0,0,0.4)
+    ), url('../assets/cake-bg.jpg') center/cover no-repeat;
+    color: var(--light-color);
+    text-align: center;
+    padding: 6rem 1rem;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+}
+
+.hero p {
+    margin: 1rem 0;
+}
+
+.hero button {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.hero button:hover {
+    opacity: 0.9;
+}
+
+/* =========================
+   Cake Section
+========================= */
+.cakes {
+    max-width: 1200px;
+    margin: auto;
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+.cake-item {
+    background: var(--light-color);
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   About Section
+========================= */
+#about {
+    background: var(--light-color);
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+/* =========================
+   Contact Section
+========================= */
+#contact {
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+#contact form {
+    max-width: 500px;
+    margin: auto;
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 0.7rem;
+    margin: 0.5rem 0;
+    border:

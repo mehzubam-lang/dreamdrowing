@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drawing App with Music</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#1d2671,#c33764);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.app{
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding:20px;
+  border-radius:18px;
+  width:460px;
+  color:#fff;
+}
+
+.controls{
+  display:flex;
+  gap:6px;
+  margin-bottom:10px;
+}
+
+.controls input,
+.controls button{
+  flex:1;
+  height:36px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+button{
+  background:#fff;
+  font-weight:600;
+}
+
+canvas{
+  background:#fff;
+  border-radius:12px;
+  width:100%;
+  height:300px;
+  cursor: crosshair;
+  margin-bottom:10px;
+}
+
+.music audio{
+  width:100%;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- TOOLS -->
+  <div class="controls">
+    <input type="color" id="colorPicker" value="#ff0000">
+    <button id="brushBtn">Brush</button>
+    <button id="eraserBtn">Eraser</button>
+    <input type="file" id="imgUpload" accept="image/*">
+  </div>
+
+  <!-- CANVAS -->
+  <canvas id="canvas" width="420" height="300"></canvas>
+
+  <!-- 🎵 REAL PLAYABLE MUSIC -->
+  <div class="music">
+    <audio
+      controls
+      preload="metadata"
+      loop
+      crossorigin="anonymous"
+    >
+      <source
+        src="Kate Bush - Running Up That Hill - Official Music Video (3).mp3"
+        type="audio/mpeg"
+      >
+      Your browser does not support audio.
+    </audio>
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const colorPicker = document.getElementById("colorPicker");
+const imgUpload = document.getElementById("imgUpload");
+
+let painting = false;
+let mode = "brush";
+
+// image upload
+imgUpload.addEventListener("change", () => {
+  const file = imgUpload.files[0];
+  if(!file) return;
+
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+
+  img.onload = () => {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  };
+});
+
+// mouse draw
+canvas.addEventListener("mousedown", () => painting = true);
+canvas.addEventListener("mouseup", () => painting = false);
+canvas.addEventListener("mouseleave", () => painting = false);
+canvas.addEventListener("mousemove", draw);
+
+function draw(e){
+  if(!painting) return;
+
+  ctx.beginPath();
+  ctx.arc(e.offsetX, e.offsetY, 7, 0, Math.PI*2);
+
+  if(mode === "eraser"){
+    ctx.globalCompositeOperation = "destination-out";
+  }else{
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = colorPicker.value;
+  }
+  ctx.fill();
+}
+
+// tools
+document.getElementById("brushBtn").onclick = () => mode = "brush";
+document.getElementById("eraserBtn").onclick = () => mode = "eraser";
+</script>
+
+</body>
+</html>
